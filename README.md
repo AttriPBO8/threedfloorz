@@ -21,6 +21,31 @@ Open `index.html` in a modern browser (Chrome, Edge, Firefox, Safari). No instal
 
 Tips: plans with solid dark walls on a light background work best. If walls are drawn as two thin lines, tick **Walls drawn as outlines** and press Re-detect. The first scale is a guess from wall thickness, so check it under **Scale**.
 
+## Multi-storey apps
+
+Two more apps share the same 3D engine and build whole buildings from one plan per floor:
+
+- **[House Plans to 3D](house/index.html)**: a detached house or townhouse row. Upload or edit a plan for each floor, set which floor is at ground level (floors below become basements), and the floors stack with stairwells cut through the slabs. Samples: a two-storey family house with a basement, and a row of three townhouses over three levels.
+- **[Apartment Block 3D](apartment/index.html)**: one floor plate of several flats around a corridor and a stair and lift core, repeated over any number of storeys (5 by default). Each flat gets a colour and a label (Flat 101 to 504). Sample: a 30 × 15 m plate with four flats.
+
+In both: floor buttons lift the upper floors off for a dollhouse view, **Exploded view** (X) spreads the storeys apart, PgUp / PgDn step through floors, facade and roof can be changed, and **Walk through** climbs stairs. In the apartment block the lift works too: step in and press 1 to 9 (or use the lift pad).
+
+![House Plans to 3D](docs/preview-house.jpg)
+
+![Ground floor of the sample house](docs/preview-house-ground.jpg)
+
+![Townhouse row](docs/preview-townhouse.jpg)
+
+![Apartment Block 3D](docs/preview-apartment.jpg)
+
+![One floor of the apartment block with flat colours](docs/preview-apartment-floor.jpg)
+
+The sample plans are also in `docs/sample-plans/` as images, if you want to try the upload and detection flow with them.
+
+Source: `source/multistorey/app.html` (engine and UI) and `samples.js` (sample buildings in metres). Rebuild both apps with `python3 source/multistorey/build.py`.
+
+Layout additions for multi-storey projects: `lifts: [{rect}]`, `flats: [{id, name, color, sub}]`, `room.flat`, door `style: "lift"` and `entrance: true`. A saved project is `{app, name, floors: [{name, layout, image, ox, oy}], ground, storeys, facade, roof}`.
+
 ## Source
 
 `index.html` is built from the files in `source/`:
